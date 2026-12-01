@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 V="$(cat VERSION)"; NOME="varredura-seguranca"
 TMP="$(mktemp -d)"; mkdir -p "$TMP/$NOME" dist
-cp -R README.md NOTICE.md VERSION install.sh uninstall.sh .varredura.env.example claude scanner rotina exemplo "$TMP/$NOME/"
+cp -R README.md NOTICE.md LICENSE VERSION install.sh uninstall.sh .varredura.env.example claude scanner rotina exemplo "$TMP/$NOME/"
 find "$TMP/$NOME" -name '.DS_Store' -delete
 rm -f "dist/$NOME-$V.zip"
 SAIDA="$PWD/dist/$NOME-$V.zip"

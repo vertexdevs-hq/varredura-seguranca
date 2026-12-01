@@ -26,10 +26,14 @@ e **correção sugerida**, num relatório datado. Nada é alterado: a varredura 
 Precisa de **Node.js 18+**. Recomendado: `psql` e `gitleaks`.
 
 ```bash
-unzip varredura-seguranca-*.zip && cd varredura-seguranca
+git clone https://github.com/vertexdevs-hq/varredura-seguranca.git
+cd varredura-seguranca
 ./install.sh                                  # para todos os seus projetos (~/.claude)
 ./install.sh --projeto /caminho/do/projeto    # ou só para um projeto
 ```
+
+Atualizar depois: `git pull && ./install.sh` na mesma pasta. Sem git, baixe o `.zip` da página de
+releases e rode o mesmo `./install.sh` de dentro da pasta descompactada.
 
 ## Configurar (uma vez por projeto)
 
