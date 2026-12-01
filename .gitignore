@@ -1,0 +1,4 @@
+dist/
+relatorios-seguranca/
+.varredura.env
+node_modules/

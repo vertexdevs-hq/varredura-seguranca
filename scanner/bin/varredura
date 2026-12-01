@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# varredura-seguranca — wrapper da CLI (Node 18+). Resolve links simbólicos (inclusive relativos).
+set -euo pipefail
+ORIGEM="${BASH_SOURCE[0]}"
+while [ -L "$ORIGEM" ]; do
+  ALVO="$(readlink "$ORIGEM")"
+  case "$ALVO" in /*) ORIGEM="$ALVO" ;; *) ORIGEM="$(cd "$(dirname "$ORIGEM")" && pwd)/$ALVO" ;; esac
+done
+DIR="$(cd "$(dirname "$ORIGEM")" && pwd)"
+exec node "$DIR/../src/cli.mjs" "$@"
